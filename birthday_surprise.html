@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee9">
+<title>A Little Birthday Magic — For Someone Special</title>
+<style>
+:root{--rose:#b8757d;--deep:#784a55;--gold:#c6a36a;--cream:#fffaf6;--ink:#493b3b;--muted:#8c7775}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fffaf6,#f8e9e6 55%,#f5eee4);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:32px 18px;position:relative}
+.panel{width:min(720px,100%);text-align:center;background:#fffdfbdc;border:1px solid #d9bd9a;border-radius:28px;padding:clamp(28px,6vw,58px);box-shadow:0 18px 60px #79565a18;position:relative;overflow:hidden}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-weight:normal;color:var(--deep);margin:14px 0}
+h1{font-size:clamp(38px,8vw,66px);line-height:1.05}
+h2{font-size:clamp(30px,6vw,44px)}
+p{line-height:1.85;color:#796568}
+.script{font-style:italic;color:var(--rose)}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(120deg,#b97982,#925d68);color:white;box-shadow:0 8px 20px #9b64702b;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #9b64703b}
+.btn.secondary{background:#fff8f3;color:var(--deep);border:1px solid #d9bd9a;box-shadow:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.flower{position:absolute;color:#d7b3a9;opacity:.55;font-size:34px;animation:drift 6s ease-in-out infinite}
+.flower.a{top:22px;left:25px}.flower.b{right:28px;bottom:24px;animation-delay:1.5s}
+@keyframes drift{50%{transform:translateY(-12px) rotate(12deg)}}
+.hidden{display:none!important}
+#cakeArea{padding:25px 0 5px}
+.cake{position:relative;width:190px;height:125px;margin:45px auto 15px}
+.cake-base{position:absolute;bottom:0;left:8px;width:174px;height:76px;background:linear-gradient(#e9b8ae,#c98583);border-radius:12px 12px 22px 22px;box-shadow:inset 0 -9px #b8757d,0 9px 15px #9c67702b}
+.cake-top{position:absolute;left:8px;top:32px;width:174px;height:30px;background:#fff0e7;border-radius:50%;border:2px solid #e9c7b9}
+.icing{position:absolute;top:44px;left:16px;width:158px;height:20px;border-radius:0 0 18px 18px;background:#fff0e7}
+.drip{position:absolute;top:54px;left:36px;width:13px;height:18px;background:#fff0e7;border-radius:0 0 10px 10px;box-shadow:48px 5px #fff0e7,91px -1px #fff0e7}
+.candle{position:absolute;z-index:2;top:0;left:89px;width:12px;height:47px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d99b9d 5px 10px)}
+.flame{position:absolute;top:-25px;left:85px;width:20px;height:27px;background:radial-gradient(ellipse at 50% 70%,#fff7b0 0 20%,#ffc45e 45%,#ed8d48 72%,transparent 74%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 9px #ffc76b);animation:flicker .7s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:rotate(5deg) scale(.9);opacity:.8}}
+.cake-note{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
+.envelope{width:190px;height:125px;margin:25px auto;background:#e8c9bd;position:relative;border-radius:8px;box-shadow:0 12px 25px #81575b20;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#f4ded5;clip-path:polygon(0 0,50% 58%,100% 0);transition:.5s;transform-origin:top}
+.envelope:after{content:"";position:absolute;inset:0;background:#d7aaa4;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.envelope.open:before{transform:rotateX(180deg)}
+.letter{background:#fffaf6;border:1px solid #e4d1bf;border-radius:16px;padding:25px;text-align:left;line-height:1.9;box-shadow:0 10px 35px #81575b12}
+.letter p{margin:0 0 14px}
+.signature{text-align:right;color:var(--rose);font-style:italic}
+#secret{background:linear-gradient(145deg,#fff8f2,#f3e0dc)}
+#secretMessage{font-size:clamp(21px,4vw,30px);font-style:italic;color:var(--deep);line-height:1.6}
+#musicBtn{position:fixed;right:16px;top:16px;z-index:20;border:1px solid #d9bd9a;background:#fffaf0eF;color:var(--deep);border-radius:99px;padding:10px 14px;font:12px Arial,sans-serif;box-shadow:0 5px 20px #79565a18}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#704c55;color:white;padding:11px 18px;border-radius:99px;font:12px Arial,sans-serif;opacity:0;transition:.3s;z-index:30;white-space:nowrap}
+#toast.show{opacity:1}
+.balloon{position:fixed;bottom:-120px;width:34px;height:45px;border-radius:50% 50% 48% 48%;z-index:5;pointer-events:none;animation:rise var(--dur) linear forwards;opacity:.8}
+.balloon:after{content:"";position:absolute;left:16px;top:44px;height:45px;border-left:1px solid #b78f8a}
+@keyframes rise{to{transform:translateY(-120vh) translateX(var(--drift));opacity:0}}
+.confetti{position:fixed;top:-15px;width:8px;height:12px;z-index:40;pointer-events:none;animation:fall var(--dur) linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(800deg);opacity:.8}}
+footer{padding:30px 15px;text-align:center;color:#a68d85;font:11px Arial,sans-serif;letter-spacing:.12em}
+input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-radius:12px;background:#fffdfb;font:15px Georgia;color:var(--ink);text-align:center}
+.small{font:12px Arial,sans-serif;color:#a18b86}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button id="musicBtn" type="button" aria-label="Putar musik">♫ Musik: Mati</button>
+
+<section class="screen" id="opening">
+  <div class="panel">
+    <span class="flower a">✿</span><span class="flower b">❀</span>
+    <div class="eyebrow">A little birthday magic</div>
+    <h1>For Someone<br><span class="script">So Special</span></h1>
+    <p>Hari ini bukan hari biasa.<br>Ada seseorang yang pantas dirayakan dengan cara yang istimewa.</p>
+    <div style="margin:25px 0">
+      <input id="recipient" type="text" maxlength="35" placeholder="Tulis nama kesayangan di sini (opsional)" aria-label="Nama penerima">
+    </div>
+    <button class="btn" id="startBtn">Open Your Surprise ✨</button>
+    <p class="small" style="margin-top:18px">A little page made with love.</p>
+  </div>
+</section>
+
+<section class="screen hidden" id="birthday">
+  <div class="panel">
+    <div class="eyebrow">Today is all about you</div>
+    <h2>Happy Birthday,<br><span class="script recipientName">My Love</span> ♡</h2>
+    <p>Pejamkan mata sejenak, buat satu harapan,<br>lalu sentuh lilinnya untuk meniupnya.</p>
+    <div id="cakeArea">
+      <div class="cake" aria-label="Kue ulang tahun dengan lilin menyala">
+        <div class="flame" id="flame"></div><div class="candle"></div>
+        <div class="cake-top"></div><div class="icing"></div><div class="drip"></div><div class="cake-base"></div>
+      </div>
+    </div>
+    <p class="cake-note" id="cakeHint">SENTUH LILIN UNTUK MEMBUAT HARAPAN ✨</p>
+    <div class="actions"><button class="btn" id="blowBtn">Tiup Lilinnya ♡</button></div>
+    <div class="hidden" id="afterBlow">
+      <p class="script">May all your wishes find their way to you.</p>
+      <button class="btn" id="toLetter">Ada surat kecil untukmu →</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen hidden" id="letterSection">
+  <div class="panel">
+    <div class="eyebrow">A letter from my heart</div>
+    <h2>Untuk <span class="script recipientName">My Love</span></h2>
+    <p>Ketuk amplopnya. Ada beberapa kata yang ingin kusampaikan.</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop surat"></div>
+    <div class="letter hidden" id="letter">
+      <p>Untuk seseorang yang begitu berarti,</p>
+      <p>Selamat ulang tahun, sayang. Terima kasih sudah hadir dan memberi warna dalam hari-hariku. Semoga setiap langkahmu dipenuhi kemudahan, setiap lelahmu berbuah kebahagiaan, dan setiap impian baikmu perlahan menjadi nyata.</p>
+      <p>Di usia yang baru ini, semoga kamu selalu diberi kesehatan, ketenangan, keberanian, dan alasan untuk tersenyum. Jangan pernah meragukan betapa berharganya dirimu.</p>
+      <p>Aku mungkin tidak selalu punya kata-kata yang sempurna, tetapi aku selalu punya doa yang baik untukmu. Semoga kita terus punya banyak cerita indah untuk dikenang bersama.</p>
+      <p class="signature">Dengan penuh sayang ♡</p>
+    </div>
+    <div class="actions hidden" id="letterNext"><button class="btn" id="toSecret">Masih ada satu kejutan… →</button></div>
+  </div>
+</section>
+
+<section class="screen hidden" id="secret">
+  <div class="panel">
+    <span class="flower a">✿</span><span class="flower b">❀</span>
+    <div class="eyebrow">One last little surprise</div>
+    <h2>A little secret…</h2>
+    <p>Ada satu pesan yang kusimpan khusus untukmu.</p>
+    <button class="btn" id="revealBtn">Buka pesan rahasia ♡</button>
+    <div class="hidden" id="secretMessage">
+      <p>Di antara banyak hal indah dalam hidup, mengenalmu adalah salah satu yang paling kusyukuri.</p>
+      <p>Selamat bertambah usia, orang tersayang. Semoga bahagiamu selalu lebih besar dari segala resahmu. ♡</p>
+      <div class="actions"><button class="btn secondary" id="balloonBtn">Rayakan sekali lagi 🎈</button></div>
+    </div>
+    <p class="small" style="margin-top:28px">Made with love, just for you.</p>
+  </div>
+</section>
+<footer>MADE WITH ♡ · A LITTLE BIRTHDAY MAGIC</footer>
+<div id="toast" role="status">Surprise! ♡</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let audioCtx=null, master=null, musicOn=false, musicTimer=null, noteIndex=0, blown=false;
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25,440,392,329.63,293.66];
+function setNames(name){document.querySelectorAll('.recipientName').forEach(el=>el.textContent=name||'My Love')}
+function show(id){$(id).classList.remove('hidden');$(id).scrollIntoView({behavior:'smooth',block:'center'})}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function startAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Browser ini tidak mendukung musik otomatis.');return}
+  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.11;master.connect(audioCtx.destination)}
+  audioCtx.resume();musicOn=true;$('musicBtn').textContent='♫ Musik: Nyala';
+  if(musicTimer)clearInterval(musicTimer);
+  musicTimer=setInterval(()=>{
+    if(!musicOn)return;
+    const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine';osc.frequency.value=melody[noteIndex++%melody.length];
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.18,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.75);
+    osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.8);
+  },520);
+}
+function stopAudio(){musicOn=false;if(musicTimer)clearInterval(musicTimer);$('musicBtn').textContent='♫ Musik: Mati'}
+$('musicBtn').addEventListener('click',()=>musicOn?stopAudio():startAudio());
+$('startBtn').addEventListener('click',()=>{setNames($('recipient').value.trim());startAudio();show('birthday');});
+function confetti(count=100){
+ const colors=['#c6a36a','#d99b9d','#e8c5b7','#a97980','#f0d9a8','#fff0e7'];
+ for(let i=0;i<count;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(3+Math.random()*3)+'s');el.style.setProperty('--drift',(Math.random()*220-110)+'px');el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}
+}
+function balloons(count=16){
+ const colors=['#d99b9d','#d9bd9a','#b88b91','#f0d5c7','#c8a5a0'];
+ for(let i=0;i<count;i++){const el=document.createElement('div');el.className='balloon';el.style.left=Math.random()*96+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(7+Math.random()*5)+'s');el.style.setProperty('--drift',(Math.random()*140-70)+'px');el.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),14000)}
+}
+$('blowBtn').addEventListener('click',()=>{
+ if(blown)return;blown=true;$('flame').style.display='none';$('cakeHint').textContent='HARAPAN TERBAIK UNTUKMU ♡';$('blowBtn').classList.add('hidden');$('afterBlow').classList.remove('hidden');confetti(110);balloons(12);toast('Semoga semua harapan baikmu terwujud!');
+});
+$('toLetter').addEventListener('click',()=>show('letterSection'));
+function openLetter(){if($('envelope').classList.contains('open'))return;$('envelope').classList.add('open');$('letter').classList.remove('hidden');$('letterNext').classList.remove('hidden');}
+$('envelope').addEventListener('click',openLetter);$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+$('toSecret').addEventListener('click',()=>show('secret'));
+$('revealBtn').addEventListener('click',()=>{$('secretMessage').classList.remove('hidden');$('revealBtn').classList.add('hidden');confetti(130);balloons(20);});
+$('balloonBtn').addEventListener('click',()=>{confetti(140);balloons(26);toast('Untuk lebih banyak tawa dan cerita indah! ♡')});
+</script>
+</body>
+</html>
