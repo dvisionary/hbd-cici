@@ -142,6 +142,7 @@ const birthdayAudio = $('birthdayAudio');
 
 let musicOn = false;
 let blown = false;
+let autoplayBound = false;
 
 function setNames(name) {
     document.querySelectorAll('.recipientName').forEach(el => {
@@ -185,6 +186,25 @@ function stopAudio() {
     $('musicBtn').textContent = '♫ Musik: Mati';
 }
 
+function bindFirstInteractionAutoplay() {
+    if (autoplayBound) return;
+    autoplayBound = true;
+
+    const unlockAudio = async () => {
+        if (!musicOn) {
+            const ok = await startAudio();
+            if (!ok) {
+                toast('Periksa lokasi file musik MP3!');
+            }
+        }
+        document.removeEventListener('pointerdown', unlockAudio);
+        document.removeEventListener('keydown', unlockAudio);
+    };
+
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
+    document.addEventListener('keydown', unlockAudio);
+}
+
 $('musicBtn').addEventListener('click', () => {
     if (musicOn) {
         stopAudio();
@@ -195,6 +215,9 @@ $('musicBtn').addEventListener('click', () => {
 
 // TOMBOL PEMBUKA
 $('startBtn').addEventListener('click', () => {
+    if (!musicOn) {
+        startAudio();
+    }
     show('birthday');
 });
 
@@ -313,6 +336,12 @@ $('balloonBtn').addEventListener('click', () => {
 
 // NAMA PENERIMA
 setNames('CICI');
+window.addEventListener('DOMContentLoaded', async () => {
+    const played = await startAudio();
+    if (!played) {
+        bindFirstInteractionAutoplay();
+    }
+});
 
 </script>
 </body>
