@@ -27,7 +27,7 @@ p{line-height:1.85;color:#796568}
 .flower.a{top:22px;left:25px}.flower.b{right:28px;bottom:24px;animation-delay:1.5s}
 @keyframes drift{50%{transform:translateY(-12px) rotate(12deg)}}
 .hidden{display:none!important}
-#cakeArea{padding:25px 0 5px}
+#cakeArea{padding:25px 0 5px; cursor:pointer}
 .cake{position:relative;width:190px;height:125px;margin:45px auto 15px}
 .cake-base{position:absolute;bottom:0;left:8px;width:174px;height:76px;background:linear-gradient(#e9b8ae,#c98583);border-radius:12px 12px 22px 22px;box-shadow:inset 0 -9px #b8757d,0 9px 15px #9c67702b}
 .cake-top{position:absolute;left:8px;top:32px;width:174px;height:30px;background:#fff0e7;border-radius:50%;border:2px solid #e9c7b9}
@@ -131,7 +131,7 @@ input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-ra
 </section>
 <footer>MADE WITH ♡ · A LITTLE BIRTHDAY MAGIC</footer>
 <div id="toast" role="status">Surprise! ♡</div>
-<audio id="birthdayAudio" preload="none" loop>
+<audio id="birthdayAudio" preload="auto" loop>
     <source src="music/music.mp3" type="audio/mpeg">
 </audio>
 <script>
@@ -173,8 +173,9 @@ async function startAudio() {
         musicOn = true;
         $('musicBtn').textContent = '♫ Musik: Nyala';
     } catch (error) {
-        console.error('Musik gagal diputar:', error);
-        toast('Periksa lokasi file musik MP3!');
+        musicOn = false;
+        $('musicBtn').textContent = '♫ Musik: Mati';
+        return false;
     }
 }
 
@@ -239,6 +240,18 @@ function balloons(count = 16) {
     }
 }
 
+function blowCandle() {
+    if (blown) return;
+    blown = true;
+    $('flame').style.display = 'none';
+    $('cakeHint').textContent = 'HARAPAN TERBAIK UNTUKMU ♡';
+    $('blowBtn').classList.add('hidden');
+    $('afterBlow').classList.remove('hidden');
+    confetti(110);
+    balloons(12);
+    toast('Semoga semua harapan baikmu terwujud!');
+}
+$('cakeArea').addEventListener('click', blowCandle);
 // TIUP LILIN
 $('blowBtn').addEventListener('click', () => {
     if (blown) return;
