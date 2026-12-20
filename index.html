@@ -135,57 +135,172 @@ input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-ra
     <source src="music/music.mp3" type="audio/mpeg">
 </audio>
 <script>
-const $=id=>document.getElementById(id);
-const birthdayAudio = document.getElementById("birthdayAudio");
+
+const $ = id => document.getElementById(id);
+
+const birthdayAudio = $('birthdayAudio');
+
 let musicOn = false;
 let blown = false;
-const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25,440,392,329.63,293.66];
-function setNames(name){document.querySelectorAll('.recipientName').forEach(el=>el.textContent=name||'My Love')}
-function show(id){$(id).classList.remove('hidden');$(id).scrollIntoView({behavior:'smooth',block:'center'})}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 
-function startAudio(){
-    birthdayAudio.play().then(() => {
-        musicOn = true;
-        document.getElementById("musicBtn").textContent = "♫ Musik: Nyala";
-    }).catch(() => {
-        alert("Silakan klik tombol musik untuk memulai.");
+function setNames(name) {
+    document.querySelectorAll('.recipientName').forEach(el => {
+        el.textContent = name || 'CICI';
     });
+}
+
+function show(id) {
+    $(id).classList.remove('hidden');
+    $(id).scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function toast(msg) {
+    $('toast').textContent = msg;
+    $('toast').classList.add('show');
+
+    setTimeout(() => {
+        $('toast').classList.remove('show');
+    }, 2200);
+}
+
+// MUSIK
+async function startAudio() {
+    try {
+        await birthdayAudio.play();
+        musicOn = true;
+        $('musicBtn').textContent = '♫ Musik: Nyala';
+    } catch (error) {
+        console.error('Musik gagal diputar:', error);
+        toast('Periksa lokasi file musik MP3!');
+    }
 }
 
 function stopAudio() {
     birthdayAudio.pause();
     musicOn = false;
-    document.getElementById("musicBtn").textContent = "♫ Musik: Mati";
+    $('musicBtn').textContent = '♫ Musik: Mati';
 }
 
-document.getElementById("musicBtn").addEventListener("click", () => {
+$('musicBtn').addEventListener('click', () => {
     if (musicOn) {
         stopAudio();
     } else {
         startAudio();
     }
-});  
+});
+
+// TOMBOL PEMBUKA
 $('startBtn').addEventListener('click', () => {
     show('birthday');
 });
-function confetti(count=100){
- const colors=['#c6a36a','#d99b9d','#e8c5b7','#a97980','#f0d9a8','#fff0e7'];
- for(let i=0;i<count;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(3+Math.random()*3)+'s');el.style.setProperty('--drift',(Math.random()*220-110)+'px');el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}
+
+// CONFETTI
+function confetti(count = 100) {
+    const colors = [
+        '#c6a36a', '#d99b9d', '#e8c5b7',
+        '#a97980', '#f0d9a8', '#fff0e7'
+    ];
+
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('i');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dur', (3 + Math.random() * 3) + 's');
+        el.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+        el.style.animationDelay = Math.random() * .8 + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+    }
 }
-function balloons(count=16){
- const colors=['#d99b9d','#d9bd9a','#b88b91','#f0d5c7','#c8a5a0'];
- for(let i=0;i<count;i++){const el=document.createElement('div');el.className='balloon';el.style.left=Math.random()*96+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(7+Math.random()*5)+'s');el.style.setProperty('--drift',(Math.random()*140-70)+'px');el.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),14000)}
+
+// BALON
+function balloons(count = 16) {
+    const colors = [
+        '#d99b9d', '#d9bd9a', '#b88b91',
+        '#f0d5c7', '#c8a5a0'
+    ];
+
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'balloon';
+        el.style.left = Math.random() * 96 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dur', (7 + Math.random() * 5) + 's');
+        el.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+        el.style.animationDelay = Math.random() * 1.2 + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 14000);
+    }
 }
-$('blowBtn').addEventListener('click',()=>{
- if(blown)return;blown=true;$('flame').style.display='none';$('cakeHint').textContent='HARAPAN TERBAIK UNTUKMU ♡';$('blowBtn').classList.add('hidden');$('afterBlow').classList.remove('hidden');confetti(110);balloons(12);toast('Semoga semua harapan baikmu terwujud!');
+
+// TIUP LILIN
+$('blowBtn').addEventListener('click', () => {
+    if (blown) return;
+
+    blown = true;
+    $('flame').style.display = 'none';
+    $('cakeHint').textContent = 'HARAPAN TERBAIK UNTUKMU ♡';
+    $('blowBtn').classList.add('hidden');
+    $('afterBlow').classList.remove('hidden');
+
+    confetti(110);
+    balloons(12);
+    toast('Semoga semua harapan baikmu terwujud!');
 });
-$('toLetter').addEventListener('click',()=>show('letterSection'));
-function openLetter(){if($('envelope').classList.contains('open'))return;$('envelope').classList.add('open');$('letter').classList.remove('hidden');$('letterNext').classList.remove('hidden');}
-$('envelope').addEventListener('click',openLetter);$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
-$('toSecret').addEventListener('click',()=>show('secret'));
-$('revealBtn').addEventListener('click',()=>{$('secretMessage').classList.remove('hidden');$('revealBtn').classList.add('hidden');confetti(130);balloons(20);});
-$('balloonBtn').addEventListener('click',()=>{confetti(140);balloons(26);toast('Untuk lebih banyak tawa dan cerita indah! ♡')});
+
+// MENUJU SURAT
+$('toLetter').addEventListener('click', () => {
+    show('letterSection');
+});
+
+// BUKA AMPLOP
+function openLetter() {
+    if ($('envelope').classList.contains('open')) return;
+
+    $('envelope').classList.add('open');
+    $('letter').classList.remove('hidden');
+    $('letterNext').classList.remove('hidden');
+}
+
+$('envelope').addEventListener('click', openLetter);
+
+$('envelope').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetter();
+    }
+});
+
+// MENUJU PESAN RAHASIA
+$('toSecret').addEventListener('click', () => {
+    show('secret');
+});
+
+// BUKA PESAN RAHASIA
+$('revealBtn').addEventListener('click', () => {
+    $('secretMessage').classList.remove('hidden');
+    $('revealBtn').classList.add('hidden');
+
+    confetti(130);
+    balloons(20);
+});
+
+// RAYAKAN LAGI
+$('balloonBtn').addEventListener('click', () => {
+    confetti(140);
+    balloons(26);
+    toast('Untuk lebih banyak tawa dan cerita indah! ♡');
+});
+
+// NAMA PENERIMA
+setNames('CICI');
+
 </script>
 </body>
 </html>
