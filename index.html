@@ -138,7 +138,7 @@ input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-ra
 const $=id=>document.getElementById(id);
 const birthdayAudio = document.getElementById("birthdayAudio");
 let musicOn = false;
-let audioCtx=null, master=null, musicOn=false, musicTimer=null, noteIndex=0, blown=false;
+let blown = false;
 const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25,440,392,329.63,293.66];
 function setNames(name){document.querySelectorAll('.recipientName').forEach(el=>el.textContent=name||'My Love')}
 function show(id){$(id).classList.remove('hidden');$(id).scrollIntoView({behavior:'smooth',block:'center'})}
@@ -166,7 +166,9 @@ document.getElementById("musicBtn").addEventListener("click", () => {
         startAudio();
     }
 });  
-
+$('startBtn').addEventListener('click', () => {
+    show('birthday');
+});
 function confetti(count=100){
  const colors=['#c6a36a','#d99b9d','#e8c5b7','#a97980','#f0d9a8','#fff0e7'];
  for(let i=0;i<count;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(3+Math.random()*3)+'s');el.style.setProperty('--drift',(Math.random()*220-110)+'px');el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}
