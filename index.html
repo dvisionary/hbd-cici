@@ -70,7 +70,7 @@ input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-ra
     <h1>For Someone<br><span class="script">So Special</span></h1>
     <p>Hari ini bukan hari biasa.<br>Ada seseorang yang pantas dirayakan dengan cara yang istimewa.</p>
     <div style="margin:25px 0">
-      <input id="recipient" type="text" maxlength="35" placeholder="Tulis nama kesayangan di sini (opsional)" aria-label="Nama penerima">
+      <h3>cici</h3>
     </div>
     <button class="btn" id="startBtn">Open Your Surprise ✨</button>
     <p class="small" style="margin-top:18px">A little page made with love.</p>
@@ -131,30 +131,42 @@ input{width:min(290px,100%);padding:12px 14px;border:1px solid #dcc5b5;border-ra
 </section>
 <footer>MADE WITH ♡ · A LITTLE BIRTHDAY MAGIC</footer>
 <div id="toast" role="status">Surprise! ♡</div>
-
+<audio id="birthdayAudio" preload="none" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+</audio>
 <script>
 const $=id=>document.getElementById(id);
+const birthdayAudio = document.getElementById("birthdayAudio");
+let musicOn = false;
 let audioCtx=null, master=null, musicOn=false, musicTimer=null, noteIndex=0, blown=false;
 const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25,440,392,329.63,293.66];
 function setNames(name){document.querySelectorAll('.recipientName').forEach(el=>el.textContent=name||'My Love')}
 function show(id){$(id).classList.remove('hidden');$(id).scrollIntoView({behavior:'smooth',block:'center'})}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+
 function startAudio(){
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Browser ini tidak mendukung musik otomatis.');return}
-  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.11;master.connect(audioCtx.destination)}
-  audioCtx.resume();musicOn=true;$('musicBtn').textContent='♫ Musik: Nyala';
-  if(musicTimer)clearInterval(musicTimer);
-  musicTimer=setInterval(()=>{
-    if(!musicOn)return;
-    const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type='sine';osc.frequency.value=melody[noteIndex++%melody.length];
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.18,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.75);
-    osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.8);
-  },520);
+    birthdayAudio.play().then(() => {
+        musicOn = true;
+        document.getElementById("musicBtn").textContent = "♫ Musik: Nyala";
+    }).catch(() => {
+        alert("Silakan klik tombol musik untuk memulai.");
+    });
 }
-function stopAudio(){musicOn=false;if(musicTimer)clearInterval(musicTimer);$('musicBtn').textContent='♫ Musik: Mati'}
-$('musicBtn').addEventListener('click',()=>musicOn?stopAudio():startAudio());
-$('startBtn').addEventListener('click',()=>{setNames($('recipient').value.trim());startAudio();show('birthday');});
+
+function stopAudio() {
+    birthdayAudio.pause();
+    musicOn = false;
+    document.getElementById("musicBtn").textContent = "♫ Musik: Mati";
+}
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+    if (musicOn) {
+        stopAudio();
+    } else {
+        startAudio();
+    }
+});  
+
 function confetti(count=100){
  const colors=['#c6a36a','#d99b9d','#e8c5b7','#a97980','#f0d9a8','#fff0e7'];
  for(let i=0;i<count;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[i%colors.length];el.style.setProperty('--dur',(3+Math.random()*3)+'s');el.style.setProperty('--drift',(Math.random()*220-110)+'px');el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}
